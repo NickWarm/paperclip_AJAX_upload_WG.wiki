@@ -106,7 +106,7 @@ edit `app/views/test/image.html.erb`
 
 接著我們開chrome工具查看，可以看到會生成一個input tag，type為`file`，id為`image`
 
-![](./img/file_field_tag_id.png)
+![](https://github.com/NickWarm/paperclip_AJAX_upload_WG/blob/master/wiki/img/file_field_tag_id.png)
 
 我們的目標，是選完圖片後，自動AJAX上傳圖片，所以keep coding `app/views/test/image.html.erb`
 
@@ -135,7 +135,7 @@ FormData
 
 and then keep coding `app/views/test/image.html.erb`
 
-```
+```js
 <script>
   $('#image').change(function(){
     var formData = new FormData(),
@@ -151,7 +151,7 @@ and then keep coding `app/views/test/image.html.erb`
 
 and then keep coding `app/views/test/image.html.erb`
 
-```
+```js
 <script>
   $('#image').change(function(){
     var formData = new FormData(),
@@ -176,7 +176,7 @@ and then keep coding `app/views/test/image.html.erb`
 
 ### 蟲1
 
-```
+```js
 formData.append('image[image]', $input[0].file[0]);
 ```
 
@@ -184,7 +184,7 @@ formData.append('image[image]', $input[0].file[0]);
 
 ### 蟲2
 
-```
+```js
 $.ajax({
   url: <%= image_upload_path %>,
   ...
@@ -195,7 +195,7 @@ $.ajax({
 
 so fix `app/views/test/image.html.erb`
 
-```
+```js
 <script>
   $('#image').change(function(){
     var formData = new FormData(),
@@ -218,7 +218,7 @@ so fix `app/views/test/image.html.erb`
 
 剛剛的AJAX我們有看到url傳給`<%= image_upload_path %>`，那是因為我們已經在`route.rb`設定好
 
-```
+```ruby
 put 'api/image_upload' => 'api#image_upload', as: :image_upload
 ```
 
@@ -226,7 +226,7 @@ put 'api/image_upload' => 'api#image_upload', as: :image_upload
 
 so edit `app/controller/api_controller.rb`
 
-```
+```ruby
 class ApiController < ApplicationController
   def image_upload
     @image = Image.create(img_params)
@@ -243,7 +243,7 @@ end
 
 and then keep coding `app/controller/api_controller.rb`
 
-```
+```ruby
 def image_upload
   @image = Image.create(img_params)
 
@@ -264,13 +264,13 @@ end
 
 下面會有個AJAX顯示圖片，要撈`image_url`，一開始時一直失敗撈不到，chrome工具的console說我的`image_url` undefined。後來回去檢查code發現，`api_controller`那邊應該要用symbol `:image_url`，我卻給它寫成`image_url`
 
-```
+```ruby
 render :json => {:status => 'success', image_url => @image.image.url}
 ```
 
 so fix `app/controller/api_controller.rb`
 
-```
+```ruby
 render :json => {:status => 'success', :image_url => @image.image.url}
 ```
 
@@ -278,24 +278,24 @@ render :json => {:status => 'success', :image_url => @image.image.url}
 
 上傳成功的資訊
 
-![](./img/work_1.png)
+![](https://github.com/NickWarm/paperclip_AJAX_upload_WG/blob/master/wiki/img/work_1.png)
 
 上傳成功的圖片
 
-![](./img/success_ajax_upload.png)
+![](https://github.com/NickWarm/paperclip_AJAX_upload_WG/blob/master/wiki/img/success_ajax_upload.png)
 
 # 加入即時預覽
 
 edit `app/views/test/image.html.erb`
 
-```
+```html
 <%= file_field_tag :image %>
 <img id='preview' src="#">
 ```
 
 and then keep coding `app/views/test/image.html.erb`
 
-```
+```js
 <script>
   $('#image').change(function(){
     var formData = new FormData(),
@@ -316,7 +316,7 @@ and then keep coding `app/views/test/image.html.erb`
 
 and then keep coding
 
-```
+```js
 <script>
   $('#image').change(function(){
     var formData = new FormData(),
@@ -339,7 +339,7 @@ and then keep coding
 
 and then keep coding
 
-```
+```js
 .done(function(result){
   console.log(result.image_url);
   $('#preview').attr('src', result.image_url)
@@ -348,4 +348,4 @@ and then keep coding
 
 圖片成功ajax出來
 
-![](./img/pika_original.png)
+![](https://github.com/NickWarm/paperclip_AJAX_upload_WG/blob/master/wiki/img/pika_original.png)
