@@ -76,7 +76,7 @@ model的scope
 
 edit `routes.rb`
 
-```
+```ruby
 Rails.application.routes.draw do
   # View
   get '/image' => 'test#image'
@@ -110,7 +110,7 @@ edit `app/views/test/image.html.erb`
 
 我們的目標，是選完圖片後，自動AJAX上傳圖片，所以keep coding `app/views/test/image.html.erb`
 
-```
+```js
 <script>
   $('#image').change(function(){
     var formData = new FormData();
