@@ -14,7 +14,7 @@ add `gem 'paperclip', '~> 5.0.0'` to `Gemfile` and then `bundle install`
 
 edit `app/models/image.rb`
 
-```rb
+```ruby
 class Image < ActiveRecord::Base
   has_attached_file :image, styles: { medium: "300x300>", thumb: "100x100>" }
   validates_attachment_content_type :image, content_type: /\Aimage\/.*\Z/
@@ -27,7 +27,7 @@ end
 
 edit `app/db/migrate/20161228144414_add_attachment_to_image.rb`
 
-```
+```ruby
 class AddAttachmentToImage < ActiveRecord::Migration
   def up
     add_attachment :images, :image
