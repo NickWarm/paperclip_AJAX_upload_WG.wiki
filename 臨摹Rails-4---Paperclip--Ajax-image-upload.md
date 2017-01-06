@@ -108,6 +108,8 @@ edit `app/views/test/image.html.erb`
 
 ![](https://github.com/NickWarm/paperclip_AJAX_upload_WG/blob/master/wiki/img/file_field_tag_id.png)
 
+## AJAX upload
+
 我們的目標，是選完圖片後，自動AJAX上傳圖片，所以keep coding `app/views/test/image.html.erb`
 
 ```js
